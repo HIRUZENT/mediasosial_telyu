@@ -631,7 +631,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -837,13 +837,4 @@
 
     // let kategori = $(this).html();
     // $('#namaKategori').html(kategori);
-
-    $('.pilihKategoriPostingan').on('click', function() {
-        $('.pilihKategoriPostingan').removeClass('active');
-        $(this).addClass('active');
-    });
-
-    $('.sidebarActive').on('click', function() {
-        $('.sidebarActive').removeClass('sidebarActive').$(this).addClass('sidebarActive');
-    })
 </script>

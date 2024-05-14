@@ -324,7 +324,7 @@
     }
 
     #feeds {
-        margin: 2rem -0.2rem 0rem 1rem;
+        margin: 0rem -0.2rem 0rem 0rem;
     }
 
     #feeds .col-4 {
@@ -460,7 +460,7 @@
         font-size: 1.2rem;
     }
 
-    @media (max-width: 991px) {
+    @media (width <=991px) {
 
         .home-section #SuggestFollowing {
             display: none;
@@ -518,27 +518,26 @@
         }
     }
 
-    @media(max-width: 768px) {
+    @media(width <=768px) {
         .card {
             transform: translateX(-10%);
             width: 130%;
         }
     }
 
-    @media (max-width: 576px) {
-
+    @media (width <=576px) {
         footer .row {
             margin-left: 0.5rem;
         }
     }
 
-    @media (max-width: 560px) {
+    @media (width <=560px) {
         .profileAuthor .namaProfileAuthorPost p {
             font-size: 0.7rem;
         }
     }
 
-    @media(max-width: 462px) {
+    @media(width <=462px) {
         .konten-home .card {
             padding: 0.6rem 1.2rem 1.2rem 1.2rem;
             transition: all 0.5s ease;
@@ -592,7 +591,7 @@
         text-overflow: ellipsis;
     }
 
-    @media (max-width: 400px) {
+    @media (width <=400px) {
         .card {
             transform: translateX(-15%);
             width: 150%;
@@ -751,7 +750,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -857,9 +856,9 @@
         </div>
     @endif
     <section class="home-section">
-        <div class="container-fluid nav" style="max-width: 55rem; display: flex; justify-content: center;">
+        <div class="container-fluid nav" style="display: flex; justify-content: center;">
             <div class="container modalEdit"
-                style="margin: auto; max-width: 32rem; border-radius: 6px; background-color: black; border: 1.8px solid rgba(220, 220, 220, 0.3); z-index: 999; padding: 1.2rem; position:fixed;">
+                style="margin: auto; width: 32rem; border-radius: 6px; background-color: black; border: 1.8px solid rgba(220, 220, 220, 0.3); z-index: 999; padding: 1.2rem; position:fixed;">
                 <form action="{{ route('confirmPassword') }}" method="post">
                     @csrf
                     <div class="col-12 d-flex justify-content-between align-items-center">
@@ -879,7 +878,7 @@
             </div>
             <div class="col-md-3 col-12">
                 <div class="col-12 fotoProfile text-center">
-                    <img src="{{ asset('images/profile/' . $people->image) }}" alt="LogoProfile">
+                    <img style="object-fit: cover;" src="{{ asset('images/profile/' . $people->image) }}" alt="LogoProfile">
                 </div>
             </div>
             <div class="col-md-9 col-12">
@@ -927,15 +926,23 @@
                     </div>
                 </div>
             </div>
-            <div class="row" id="feeds">
-                @foreach ($people->post as $post)
-                    <div class="col-xl-4 col-lg-4 col-md-3 col-sm-4 col-6">
-                        <a href="{{ route('seePost', ['post' => $post->id]) }}">
-                            <img style="aspect-ratio: 1/1; width: 100%;"
-                                src="{{ asset('images/post/' . $post->image) }}" alt="Image Postingan Feeds">
-                        </a>
+            <div class="row" style="min-height: 50vh;" id="feeds">
+                @if ($people->post->isEmpty())
+                    <p
+                        style="color: white; font-size: 13px; opacity: 0.3; justify-content: center; display: flex; align-items:center;">
+                        Belum ada postingan yang dapat ditampilkan</p>
+                @else
+                    <div class="row" id="feeds">
+                        @foreach ($people->post as $post)
+                            <div class="col-xl-4 col-lg-4 col-md-3 col-sm-4 col-6">
+                                <a href="{{ route('seePost', ['post' => $post->id]) }}">
+                                    <img style="aspect-ratio: 1/1; object-fit: cover; margin-top: 25px; width: 100%;"
+                                        src="{{ asset('images/post/' . $post->image) }}" alt="Image Postingan Feeds">
+                                </a>
+                            </div>
+                        @endforeach
                     </div>
-                @endforeach
+                @endif
             </div>
             <div class="container-fluid footer">
                 <div class="row d-flex justify-content-center">

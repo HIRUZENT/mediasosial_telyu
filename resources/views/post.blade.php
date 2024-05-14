@@ -1084,10 +1084,6 @@
         if (window.history.replaceState) {
             window.history.replaceState(null, null, window.location.href);
         }
-        document.addEventListener('DOMContentLoaded', function() {
-            document.documentElement.style.backgroundColor = '#0000';
-            document.documentElement.style.color = '#0000';
-        });
     </script>
 </head>
 
@@ -1096,7 +1092,8 @@
         <div class="detail_logo" style="background-color: black;">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}"
+                            alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -1193,7 +1190,7 @@
                     <div class="logoHomepage">
                         <img src="{{ asset('images/logo-medsos.png') }}" alt="logo homepage">
                 </nav>
-                <div class="d-flex backRow">
+                <div class="d-flex backRow" onclick="backToHistory()">
                     <p id="arrowLeft">
                         < </p>
                             <p id="back">Back</p>
@@ -1302,7 +1299,7 @@
                                                             </div>
                                                             <div class="col-4">
                                                                 <p class="reply" id="{{ $comment->id }}">Reply</p>
-                                                            @if ($comment->my_comment)
+                                                                @if ($comment->my_comment)
                                                                     <form
                                                                         action="{{ route('deleteComment', ['comment' => $comment->id, 'post' => $post->id]) }}"
                                                                         method="post" class="ml-auto">
@@ -1312,8 +1309,8 @@
                                                                             <p class="hapus">Hapus</p>
                                                                         </button>
                                                                     </form>
-                                                                </div>
-                                                            @endif
+                                                                @endif
+                                                            </div>
                                                             <div class="row balasKomentar"
                                                                 style="display: none; margin-left: -2px;">
                                                                 <div class="col-12" style="margin-bottom: 0.8rem;">
@@ -1477,7 +1474,7 @@
                                                             </div>
                                                         </div>
                                                         <p id="text-2">
-                                                           {{ $post->created_at->diffForHumans() }}
+                                                            {{ $post->created_at->diffForHumans() }}
                                                         </p>
                                                     </div>
                                                     <form action="{{ route('sendComment', ['post' => $post->id]) }}"
@@ -1589,14 +1586,6 @@
         $('#tutupModal').on('click', function() {
             $('.coverAll').toggle();
             $('.wrapperModal').toggle();
-        });
-        //Toggle yang digunakan untuk mengkondisikan button dari suatu navigasi
-        $('.pilihKategoriPostingan').on('click', function() {
-            $('.pilihKategoriPostingan').removeClass('active');
-            $(this).addClass('active');
-        });
-        $('.sidebarActive').on('click', function() {
-            $('.sidebarActive').removeClass('sidebarActive').$(this).addClass('sidebarActive');
         });
     })
 </script>

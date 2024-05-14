@@ -1306,7 +1306,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -1445,7 +1445,7 @@
                                             style="display: flex; margin-bottom: 1rem;">
                                             <img src="{{ asset('images/profile/' . $notif->user->image) }}"
                                                 alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-3">
+                                            <div class="container-fluid d-flex">
                                                 <p class="usernameFollowers">{{ $notif->user->username }}</p>
                                                 <p class="namaFollowers"> mulai mengikuti anda</p>
                                             </div>
@@ -1456,7 +1456,7 @@
                                             style="display: flex; margin-bottom: 1rem;">
                                             <img src="{{ asset('images/profile/' . $notif->user->image) }}"
                                                 alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-3">
+                                            <div class="container-fluid d-flex mt-1">
                                                 <p class="usernameFollowers">{{ $notif->user->username }}</p>
                                                 <p class="namaFollowers"> mengomentari postingan anda</p>
                                             </div>
@@ -1470,7 +1470,7 @@
                                             style="display: flex; margin-bottom: 1rem;">
                                             <img src="{{ asset('images/profile/' . $notif->user->image) }}"
                                                 alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-3">
+                                            <div class="container-fluid d-flex mt-1">
                                                 <p class="usernameFollowers">{{ $notif->user->username }}</p>
                                                 <p class="namaFollowers"> membalas komentar anda</p>
                                             </div>
@@ -1484,7 +1484,7 @@
                                             style="display: flex; margin-bottom: 1rem;">
                                             <img src="{{ asset('images/profile/' . $notif->user->image) }}"
                                                 alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-3">
+                                            <div class="container-fluid d-flex mt-1">
                                                 <p class="usernameFollowers">{{ $notif->user->username }}</p>
                                                 <p class="namaFollowers"> menyukai postingan anda</p>
                                             </div>
@@ -1498,7 +1498,7 @@
                                             style="display: flex; margin-bottom: 1rem;">
                                             <img src="{{ asset('images/profile/' . $notif->user->image) }}"
                                                 alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-3">
+                                            <div class="container-fluid d-flex mt-1">
                                                 <p class="usernameFollowers">{{ $notif->user->username }}</p>
                                                 <p class="namaFollowers"> menyukai komentar anda</p>
                                             </div>

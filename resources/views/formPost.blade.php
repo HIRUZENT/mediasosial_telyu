@@ -91,7 +91,7 @@
         background-color: black;
         border: 1px solid rgba(220, 220, 220, 0.3);
         padding: 0.6rem 0.2rem 0rem 0.2rem;
-        border-radius: 15px;
+        border-radius: 8px;
         margin-bottom: -1.3rem;
         transition: all 0.5s ease;
     }
@@ -651,7 +651,8 @@
     <div class="sidebar">
         <div class="detail_logo">
             <a href="profile.php" style="display: flex;">
-                <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}"
+                        alt="gambar postingan"></i>
                 <div class="container-fluid rowUsername">
                     <div class="row">
                         <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -769,11 +770,14 @@
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="profileAuthor">
-                                                    <img class="imagesProfileAuthorPost"
+                                                    <img
+                                                        style="object-fit: cover"
+                                                        class="imagesProfileAuthorPost"
                                                         src="{{ asset('images/profile/' . $user->image) }}"
                                                         alt="gambar profile">
                                                     <p>{{ $user->username }}</p>
-                                                    <i class="fa-solid fa-ellipsis" style="float: right; margin-top: 5px;"></i>
+                                                    <i class="fa-solid fa-ellipsis"
+                                                        style="float: right; margin-top: 5px;"></i>
                                                 </div>
                                             </div>
                                             <div class="col-12 column-input">
@@ -782,9 +786,11 @@
                                                     <img id="isiGambar"
                                                         src="{{ asset('images/post/no-images.png') }}"
                                                         alt="Pilih gambar" style="width: 100%;">
-                                                    <input type="file" required name="image" id="btnUbahProfile">
+                                                    <input type="file" required name="image"
+                                                        id="btnUbahProfile">
                                                 </label>
-                                                <hr style="color: white; width: 100%; margin-top: 20px; height: 2px; justify-content: center;">
+                                                <hr
+                                                    style="color: white; width: 100%; margin-top: 20px; height: 2px; justify-content: center;">
                                             </div>
                                             <div class="col-12">
                                                 <button class="btn" type="submit" name="posting"

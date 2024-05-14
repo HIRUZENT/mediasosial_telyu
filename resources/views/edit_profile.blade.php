@@ -1906,7 +1906,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -1916,7 +1916,7 @@
                         </div>
                     </div>
                 @else
-                    <i><img src="{{ asset('images/logo-medsos.png') }}" alt="gambar foto profile"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/logo-medsos.png') }}" alt="gambar foto profile"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor" style="margin-left: 0.2rem">Silahkan Login Dahulu</span>
@@ -2003,7 +2003,7 @@
                 @method('POST')
                 <div class="row formEdtProfile">
                     <div class="col-12 fotoProfile text-center">
-                        <img id="isiGambar" src="{{ asset('images/profile/'.old('image',$user->image)) }}" alt="LogoProfile">
+                        <img style="object-fit: cover;" id="isiGambar" src="{{ asset('images/profile/'.old('image',$user->image)) }}" alt="LogoProfile">
                         <label for="btnUbahProfile">
                             <i class="fa-solid fa-camera"></i>
                             <input type="file" name="image" value="{{ old('image',$user->image) }}" id="btnUbahProfile">
@@ -2016,7 +2016,7 @@
 
                     </div>
                     <div class="row">
-                        <div class="col-12 headerEditProfile">
+                        <div class="col-12 headerEditProfile" style="margin-left: 12px">
                             <p>Edit Profile</p>
                         </div>
                         <hr>

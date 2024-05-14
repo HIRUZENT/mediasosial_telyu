@@ -1,6 +1,6 @@
 <style>
     /* * {
-        border: 1px solid black;
+        border: 1px solid blac;
     } */
 
     :root {
@@ -402,7 +402,6 @@
 <script>
     $(document).ready(() => {
         $('.hidePassword').hide();
-        $('.hideConfPassword').hide();
         //Button untuk menampilkan input password
         $('.showPassword').on('click', () => {
             $('#passwordRegist').attr('type', 'text')
@@ -415,6 +414,7 @@
             $('.showPassword').show()
             $('.hidePassword').hide()
         })
+        $('.hideConfPassword').hide();
         //Button untuk menampilkan input confirmasi password
         $('.showConfPassword').on('click', () => {
             $('#confPasswordRegist').attr('type', 'text')

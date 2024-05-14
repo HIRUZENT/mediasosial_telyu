@@ -687,7 +687,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -928,7 +928,7 @@
                                                     <div class="col-1">
                                                         <i><img src="{{ asset('images/profile/' . $people->image) }}"
                                                                 alt="gambar postingan"
-                                                                style="width: 2.5rem; height: 2.5rem; aspect-ratio: 1/1; background-color: white; border-radius: 50%;"></i>
+                                                                style="width: 2.5rem; height: 2.5rem; aspect-ratio: 1/1; object-fit: cover; background-color: white; border-radius: 50%;"></i>
                                                     </div>
                                                     <div class="col-9" style="margin-top: 4px;">
                                                         <div class="container" style="margin-left: 0.7rem;">

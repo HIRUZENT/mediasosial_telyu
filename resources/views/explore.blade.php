@@ -149,10 +149,10 @@
     }
 
     .sidebar .link-navigasi li i {
-        min-width: 60px;
-        text-align: center;
-        font-size: 14px;
         color: var(--main_color-3);
+        text-align: center;
+        min-width: 60px;
+        font-size: 14px;
     }
 
     .sidebar .link-navigasi li .links_name {
@@ -704,7 +704,7 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
                     <div class="container-fluid rowUsername">
                         <div class="row">
                             <span id="usernameProfileAuthor">{{ $user->username }}</span>
@@ -736,7 +736,7 @@
                 </a>
             </li>
             <li class="sidebarActive">
-                <a href="{{ route('explorePeople') }}">
+                <a href="#">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <p class="links_name" id="explore">Explore</p>
                 </a>
