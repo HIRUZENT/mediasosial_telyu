@@ -4,7 +4,7 @@
     } */
 
     :root {
-        --main_color: black;
+        --main_color: #0d0e0dff;
     }
 
     input::-webkit-outer-spin-button,
@@ -181,19 +181,19 @@
                                     <div class="col-lg-12">
 
                                         @if (session()->has('success'))
-                                            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                                {{ session('success') }}
-                                                <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                                    arial-label="Close"></button>
-                                            </div>
+                                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                            {{ session('success') }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                                arial-label="Close"></button>
+                                        </div>
                                         @endif
 
                                         @if (session()->has('failed'))
-                                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                                                {{ session('failed') }}
-                                                <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                                    arial-label="Close"></button>
-                                            </div>
+                                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            {{ session('failed') }}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                                arial-label="Close"></button>
+                                        </div>
                                         @endif
                                         <div class="row row_input1">
 
@@ -202,9 +202,9 @@
                                                 class=" @error('username') is-invalid border-danger @enderror"
                                                 id="username" placeholder="Masukkan username">
                                             @error('username')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
+                                            <div class="invalid-feedback" style="margin-left: -10px;">
+                                                {{ $message }}
+                                            </div>
                                             @enderror
                                         </div>
                                         <div class="row row_input2">
@@ -213,9 +213,9 @@
                                                 class=" @error('username') is-invalid border-danger @enderror"
                                                 name="password" id="password" placeholder="Masukkan password">
                                             @error('password')
-                                                <div class="invalid-feedback">
-                                                    {{ $message }}
-                                                </div>
+                                            <div class="invalid-feedback" style="margin-left: -10px;">
+                                                {{ $message }}
+                                            </div>
                                             @enderror
                                         </div>
                                         <div class="row row_input3">
@@ -245,12 +245,11 @@
                     <div class="row" style="justify-content: space-between;">
                         <div class="col-md-9">
                             <div class="row" style="display: flex; align-items: center;">
-                                <div class="col-md-1" style="justify-content: center; margin:auto; text-align: center;">
-                                    <img src="{{ asset('images/logo-medsos.png') }}" alt="image-logo"
-                                        style="width: 50px;">
+                                <div class="col-md-1" style="justify-content: center; margin-left: -10px; text-align: center;">
+                                    <img src="images/logo-medsos.png" alt="image-logo" style="width: 50px; background-color: white;">
                                 </div>
                                 <div class="col-md-11" id="informasi">
-                                    <h6 style="font-family: 'Poppins'; margin-top: 10px; margin-left: 15px;">Tentang
+                                    <h6 style="font-family: 'Poppins'; margin-top: 10px; margin-left: 1%;">Tentang
                                         Kami</h6>
                                 </div>
                             </div>

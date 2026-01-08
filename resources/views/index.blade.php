@@ -771,7 +771,7 @@
                     Accessibility
                     Ads info
                     More
-                    © 2024 Sosmed
+                    © 2025 Telyu Sosmed
                 </p>
             </li>
         </ul>
@@ -831,14 +831,14 @@
                                                                                 alt="gambar profile">
                                                                             <div class="container"
                                                                                 style="margin: 0rem 0rem 0rem -1.2rem;">
-                                                                                <div class="row">
+                                                                                <div class="row" style="margin-top: -1px;">
                                                                                     <div class="col-12">
                                                                                         <p id="UsernamePosting">
                                                                                             {{ $post->user->username }}
                                                                                         </p>
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="row">
+                                                                                <div class="row" style="margin-top: 3px;">
                                                                                     <div class="col-12">
                                                                                         <p id="timePosting">
                                                                                             {{ $post->created_at->diffForHumans() }}
@@ -976,7 +976,7 @@
                                                 Accessibility
                                                 Ads info
                                                 More
-                                                © 2024 Sosmed
+                                                © 2025 Telyu Sosmed
                                             </p>
                                         </div>
                                     </div>

@@ -218,7 +218,7 @@
                                                     name="username" id="usernameRegist" value="{{ old('username') }}"
                                                     placeholder="Masukkan username">
                                                 @error('username')
-                                                    <div class="invalid-feedback">
+                                                    <div class="invalid-feedback" style="margin-left: -10px;">
                                                         <p>{{ $message }}</p>
                                                     </div>
                                                 @enderror
@@ -230,7 +230,7 @@
                                                     name="name" id="namaRegist" value="{{ old('name') }}"
                                                     placeholder="Masukkan nama lengkap">
                                                 @error('name')
-                                                    <div class="invalid-feedback">
+                                                    <div class="invalid-feedback" style="margin-left: -10px;">
                                                         {{ $message }}
                                                     </div>
                                                 @enderror
@@ -248,7 +248,7 @@
                                                         <p>Email wajib diisi</p>
                                                     </div>
                                                 @else
-                                                    <div class="invalid-feedback">
+                                                    <div class="invalid-feedback" style="margin-left: -10px;">
                                                         <p>{{ $message }}</p>
                                                     </div>
                                                 @endif
@@ -267,7 +267,7 @@
                                             class="@error('password') is-invalid border-danger @enderror"
                                             name="password" id="passwordRegist" placeholder="Masukkan password">
                                         @error('password')
-                                            <div class="invalid-feedback">
+                                            <div class="invalid-feedback" style="margin-left: -10px;">
                                                 {{ $message }}
                                             </div>
                                         @enderror
@@ -285,7 +285,7 @@
                                             name="cpassword" id="confPasswordRegist" placeholder="Masukkan Confirm password">
                                         @error('cpassword')
                                             <div class="invalid-feedback">
-                                                <p>Password tidak cocok</p>
+                                                <p style="margin-left: -10px;">Password tidak cocok</p>
                                             </div>
                                         @enderror
                                     </div>
@@ -316,11 +316,11 @@
                     <div class="row" style="justify-content: space-between;">
                         <div class="col-md-9">
                             <div class="row" style="display: flex; align-items: center;">
-                                <div class="col-md-1" style="justify-content: center; margin:auto; text-align: center;">
+                                <div class="col-md-1" style="justify-content: center; margin-left: -10px; text-align: center;">
                                     <img src="images/logo-medsos.png" alt="image-logo" style="width: 50px;">
                                 </div>
                                 <div class="col-md-11" id="informasi">
-                                    <h6 style="font-family: 'Poppins'; margin-top: 10px; margin-left: 15px;">Tentang
+                                    <h6 style="font-family: 'Poppins'; margin-top: 10px; margin-left: 1%;">Tentang
                                         Kami</h6>
                                 </div>
                             </div>

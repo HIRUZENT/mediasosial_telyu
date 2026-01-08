@@ -22,7 +22,6 @@ class Comment extends Model
 
     public function like()
     {
-
         return $this->morphMany(Like::class, 'likeable');
     }
 

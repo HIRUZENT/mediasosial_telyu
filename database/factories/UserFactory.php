@@ -29,11 +29,12 @@ class UserFactory extends Factory
             'id' => Uuid::uuid4()->toString(),
             'name' => $this->faker->name,
             'email' => $this->faker->unique()->safeEmail,
-            'image' => $this->faker->randomElement(['pria1.jpg', 'pria2.jpg', 'wanita1.jpg', 'wanita2.jpg']),
             'username' => $this->faker->userName(),
             'bio' => $this->faker->paragraph(),
+            'image' => $this->faker->randomElement(['pria1.jpg', 'pria2.jpg', 'wanita1.jpg', 'wanita2.jpg']),
             'email_verified_at' => now(),
-            'password' => '12345678', // Default password 'password'
+            'password' => Hash::make('12345678'),
+            'role' => 'user',
             'remember_token' => Str::random(10),
         ];
     }
@@ -43,7 +44,7 @@ class UserFactory extends Factory
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn(array $attributes) => [
             'email_verified_at' => null,
         ]);
     }

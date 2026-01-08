@@ -100,11 +100,9 @@ class UserController extends Controller
         $validatedData['password'] = $user->password;
 
 
-        // Set default image if no new image is uploaded
         $imageName = $user->image;
 
         if ($request->hasFile('image')) {
-            // Handle image upload if a new image is provided
             $imageName = time() . '.' . $request->image->extension();
             $request->image->move(public_path('images/profile'), $imageName);
         }

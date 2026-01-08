@@ -1306,25 +1306,25 @@
         <div class="detail_logo">
             <a href="{{ route('myProfile') }}" style="display: flex;">
                 @auth
-                    <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
-                    <div class="container-fluid rowUsername">
-                        <div class="row">
-                            <span id="usernameProfileAuthor">{{ $user->username }}</span>
-                        </div>
-                        <div class="row">
-                            <span id="namaProfileAuthor">{{ $user->name }}</span>
-                        </div>
+                <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}" alt="gambar postingan"></i>
+                <div class="container-fluid rowUsername">
+                    <div class="row">
+                        <span id="usernameProfileAuthor">{{ $user->username }}</span>
                     </div>
+                    <div class="row">
+                        <span id="namaProfileAuthor">{{ $user->name }}</span>
+                    </div>
+                </div>
                 @else
-                    <i><img src="{{ asset('images/logo-medsos.png') }}" alt="gambar foto profile"></i>
-                    <div class="container-fluid rowUsername">
-                        <div class="row">
-                            <span id="usernameProfileAuthor" style="margin-left: 0.2rem">Silahkan Login Dahulu</span>
-                        </div>
-                        <div class="row">
-                            <span id="namaProfileAuthor" style="margin-left: 0.2rem">Ayo Login</span>
-                        </div>
+                <i><img src="{{ asset('images/logo-medsos.png') }}" alt="gambar foto profile"></i>
+                <div class="container-fluid rowUsername">
+                    <div class="row">
+                        <span id="usernameProfileAuthor" style="margin-left: 0.2rem">Silahkan Login Dahulu</span>
                     </div>
+                    <div class="row">
+                        <span id="namaProfileAuthor" style="margin-left: 0.2rem">Ayo Login</span>
+                    </div>
+                </div>
                 @endauth
             </a>
         </div>
@@ -1344,42 +1344,42 @@
                 </a>
             </li>
             @auth
-                <li class="sidebarActive">
-                    <a href="{{ route('myNotifikasi') }}">
-                        <i class="fa-solid fa-bell"></i>
-                        <p class="links_name" id="notifikasi">Notifikasi</p>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('formPost') }}">
-                        <i class="fa-solid fa-plus"></i>
-                        <p class="links_name" id="posting">Posting</p>
-                    </a>
-                </li>
-                <li>
-                    <a href="{{ route('myBookmark') }}">
-                        <i class="fa-solid fa-bookmark"></i>
-                        <p class="links_name" id="bookmarks">Bookmarks</p>
-                    </a>
-                </li>
+            <li class="sidebarActive">
+                <a href="{{ route('myNotifikasi') }}">
+                    <i class="fa-solid fa-bell"></i>
+                    <p class="links_name" id="notifikasi">Notifikasi</p>
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('formPost') }}">
+                    <i class="fa-solid fa-plus"></i>
+                    <p class="links_name" id="posting">Posting</p>
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('myBookmark') }}">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <p class="links_name" id="bookmarks">Bookmarks</p>
+                </a>
+            </li>
             @endauth
             @auth
-                <li class="log_out">
-                    <form action="{{ route('logout') }}" method="post">
-                        @csrf
-                        <button type="submit" class="d-flex">
-                            <i class="fa-solid fa-arrow-left"></i>
-                            <p class="links_name">Log out</p>
-                        </button>
-                    </form>
-                </li>
-            @else
-                <li class="login">
-                    <a href="{{ route('login') }}">
+            <li class="log_out">
+                <form action="{{ route('logout') }}" method="post">
+                    @csrf
+                    <button type="submit" class="d-flex">
                         <i class="fa-solid fa-arrow-left"></i>
-                        <p class="links_name">Login</p>
-                    </a>
-                </li>
+                        <p class="links_name">Log out</p>
+                    </button>
+                </form>
+            </li>
+            @else
+            <li class="login">
+                <a href="{{ route('login') }}">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <p class="links_name">Login</p>
+                </a>
+            </li>
             @endauth
 
             <li class="SidebarBottomText">
@@ -1390,7 +1390,7 @@
                     Accessibility
                     Ads info
                     More
-                    © 2024 Sosmed
+                    © 2025 Telyu Sosmed
                 </p>
             </li>
         </ul>
@@ -1435,78 +1435,95 @@
                                 <p id="listAll">Semua Notifikasi</p>
                             </div>
                             @if (isset($message))
-                                <h6 class="text-center mt-5"
-                                    style="color: var(--text-color); opacity: 0.7; font-weight: 400;">Belum ada
-                                    notifikasi apapun</h6>
+                            <h6 class="text-center mt-5"
+                                style="color: var(--text-color); opacity: 0.7; font-weight: 400;">Belum ada
+                                notifikasi apapun</h6>
                             @elseif(isset($notifs))
-                                @foreach ($notifs as $notif)
-                                    @if ($notif->type == 'Follow')
-                                        <a href="{{ route('seeProfile', ['people' => $notif->user->id]) }}"
-                                            style="display: flex; margin-bottom: 1rem;">
-                                            <img src="{{ asset('images/profile/' . $notif->user->image) }}"
-                                                alt="gambar postingan">
-                                            <div class="container-fluid d-flex">
-                                                <p class="usernameFollowers">{{ $notif->user->username }}</p>
-                                                <p class="namaFollowers"> mulai mengikuti anda</p>
-                                            </div>
-                                        </a>
-                                    @endif
-                                    @if ($notif->type == 'Comment')
-                                        <a href="{{ route('seePost', ['post' => $notif->comment->post->id]) }}"
-                                            style="display: flex; margin-bottom: 1rem;">
-                                            <img src="{{ asset('images/profile/' . $notif->user->image) }}"
-                                                alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-1">
-                                                <p class="usernameFollowers">{{ $notif->user->username }}</p>
-                                                <p class="namaFollowers"> mengomentari postingan anda</p>
-                                            </div>
-                                            <img src="{{ asset('images/post/' . $notif->comment->post->image) }}"
-                                                alt="gambar postingan" style="border-radius: 0px;">
-                                        </a>
-                                    @endif
+                            @foreach ($notifs as $notif)
+                            @if ($notif->type == 'Follow')
+                            <a href="{{ route('seeProfile', ['people' => $notif->user->id]) }}"
+                                style="display: flex; margin-bottom: 1rem;">
+                                <img src="{{ asset('images/profile/' . $notif->user->image) }}"
+                                    alt="gambar postingan">
+                                <div class="container-fluid d-flex">
+                                    <p class="usernameFollowers">{{ $notif->user->username }}</p>
+                                    <p class="namaFollowers"> mulai mengikuti anda</p>
+                                </div>
+                            </a>
+                            @endif
+                            @if (
+                            $notif->type === 'Comment' &&
+                            $notif->comment &&
+                            $notif->comment->post
+                            )
+                            <a href="{{ route('seePost', ['post' => $notif->comment->post->id]) }}"
+                                style="display: flex; margin-bottom: 1rem;">
+                                <img src="{{ asset('images/profile/' . $notif->user->image) }}"
+                                    alt="gambar postingan">
+                                <div class="container-fluid d-flex mt-1">
+                                    <p class="usernameFollowers">{{ $notif->user->username }}</p>
+                                    <p class="namaFollowers"> mengomentari postingan anda</p>
+                                </div>
+                                <img src="{{ asset('images/post/' . $notif->comment->post->image) }}"
+                                    alt="gambar postingan" style="border-radius: 0px;">
+                            </a>
+                            @endif
 
-                                    @if ($notif->type == 'Reply')
-                                        <a href="{{ route('seePost', ['post' => $notif->reply->post->id]) }}"
-                                            style="display: flex; margin-bottom: 1rem;">
-                                            <img src="{{ asset('images/profile/' . $notif->user->image) }}"
-                                                alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-1">
-                                                <p class="usernameFollowers">{{ $notif->user->username }}</p>
-                                                <p class="namaFollowers"> membalas komentar anda</p>
-                                            </div>
-                                            <img src="{{ asset('images/post/' . $notif->reply->post->image) }}"
-                                                alt="gambar postingan" style="border-radius: 0px;">
-                                        </a>
-                                    @endif
+                            @if (
+                            $notif->type === 'Reply' &&
+                            $notif->reply &&
+                            $notif->reply->post
+                            )
+                            <a href="{{ route('seePost', ['post' => $notif->reply->post->id]) }}"
+                                style="display: flex; margin-bottom: 1rem;">
+                                <img src="{{ asset('images/profile/' . $notif->user->image) }}"
+                                    alt="gambar postingan">
+                                <div class="container-fluid d-flex mt-1">
+                                    <p class="usernameFollowers">{{ $notif->user->username }}</p>
+                                    <p class="namaFollowers"> membalas komentar anda</p>
+                                </div>
+                                <img src="{{ asset('images/post/' . $notif->reply->post->image) }}"
+                                    alt="gambar postingan" style="border-radius: 0px;">
+                            </a>
+                            @endif
 
-                                    @if ($notif->type == 'LikePost')
-                                        <a href="{{ route('seePost', ['post' => $notif->like->post->id]) }}"
-                                            style="display: flex; margin-bottom: 1rem;">
-                                            <img src="{{ asset('images/profile/' . $notif->user->image) }}"
-                                                alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-1">
-                                                <p class="usernameFollowers">{{ $notif->user->username }}</p>
-                                                <p class="namaFollowers"> menyukai postingan anda</p>
-                                            </div>
-                                            <img src="{{ asset('images/post/' . $notif->like->post->image) }}"
-                                                alt="gambar postingan" style="border-radius: 0px;">
-                                        </a>
-                                    @endif
+                            @if (
+                            $notif->type === 'LikePost' &&
+                            $notif->like &&
+                            $notif->like->post
+                            )
+                            <a href="{{ route('seePost', ['post' => $notif->like->post->id]) }}"
+                                style="display: flex; margin-bottom: 1rem;">
+                                <img src="{{ asset('images/profile/' . $notif->user->image) }}"
+                                    alt="gambar postingan">
+                                <div class="container-fluid d-flex mt-1">
+                                    <p class="usernameFollowers">{{ $notif->user->username }}</p>
+                                    <p class="namaFollowers"> menyukai postingan anda</p>
+                                </div>
+                                <img src="{{ asset('images/post/' . $notif->like->post->image) }}"
+                                    alt="gambar postingan" style="border-radius: 0px;">
+                            </a>
+                            @endif
 
-                                    @if ($notif->type == 'LikeComment')
-                                        <a href="{{ route('seePost', ['post' => $notif->like->comment->post->id]) }}"
-                                            style="display: flex; margin-bottom: 1rem;">
-                                            <img src="{{ asset('images/profile/' . $notif->user->image) }}"
-                                                alt="gambar postingan">
-                                            <div class="container-fluid d-flex mt-1">
-                                                <p class="usernameFollowers">{{ $notif->user->username }}</p>
-                                                <p class="namaFollowers"> menyukai komentar anda</p>
-                                            </div>
-                                            <img src="{{ asset('images/post/' . $notif->like->comment->post->image) }}"
-                                                alt="gambar postingan" style="border-radius: 0px;">
-                                        </a>
-                                    @endif
-                                @endforeach
+                            @if (
+                            $notif->type === 'LikeComment' &&
+                            $notif->like &&
+                            $notif->like->comment &&
+                            $notif->like->comment->post
+                            )
+                            <a href="{{ route('seePost', ['post' => $notif->like->comment->post->id]) }}"
+                                style="display: flex; margin-bottom: 1rem;">
+                                <img src="{{ asset('images/profile/' . $notif->user->image) }}"
+                                    alt="gambar postingan">
+                                <div class="container-fluid d-flex mt-1">
+                                    <p class="usernameFollowers">{{ $notif->user->username }}</p>
+                                    <p class="namaFollowers"> menyukai komentar anda</p>
+                                </div>
+                                <img src="{{ asset('images/post/' . $notif->like->comment->post->image) }}"
+                                    alt="gambar postingan" style="border-radius: 0px;">
+                            </a>
+                            @endif
+                            @endforeach
                             @endif
                         </div>
                     </div>
@@ -1516,19 +1533,19 @@
 </body>
 @guest
 
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 column-text-footer">
-                    <p id="text-1">Jangan ketinggalan berita terbaru</p>
-                    <p id="text-2">login, untuk pengalaman yang baru</p>
-                </div>
-                <div class="col-lg-4 col-12 d-flex column-btn">
-                    <a href="login" class="btn btn-login-footer">Login</a>
-                    <a href="login" class="btn btn-edit-akun">Register</a>
-                </div>
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 column-text-footer">
+                <p id="text-1">Jangan ketinggalan berita terbaru</p>
+                <p id="text-2">login, untuk pengalaman yang baru</p>
             </div>
-    </footer>
+            <div class="col-lg-4 col-12 d-flex column-btn">
+                <a href="login" class="btn btn-login-footer">Login</a>
+                <a href="login" class="btn btn-edit-akun">Register</a>
+            </div>
+        </div>
+</footer>
 
 @endguest
 </div>

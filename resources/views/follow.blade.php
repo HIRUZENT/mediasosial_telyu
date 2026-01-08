@@ -1448,7 +1448,7 @@
                     Accessibility
                     Ads info
                     More
-                    © 2024 Sosmed
+                    © 2025 Telyu Sosmed
                 </p>
             </li>
         </ul>

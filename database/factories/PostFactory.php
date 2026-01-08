@@ -25,7 +25,7 @@ class PostFactory extends Factory
             'id' => Uuid::uuid4()->toString(),
             'user_id' => User::inRandomOrder()->first()->id,
             'content' => $this->faker->paragraph,
-            'image' => 'https://source.unsplash.com/random',
+            'image' => 'https://loremflickr.com/800/600',
         ];
     }
 }

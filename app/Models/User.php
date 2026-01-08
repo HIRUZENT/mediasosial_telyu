@@ -30,6 +30,7 @@ class User extends Authenticatable
         'image',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -154,5 +155,16 @@ class User extends Authenticatable
         static::creating(function ($model) {
             $model->{$model->getKeyName()} = (string) Str::uuid();
         });
+    }
+
+    // model admin / user
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isUser()
+    {
+        return $this->role === 'user';
     }
 }

@@ -1178,7 +1178,7 @@
                     Accessibility
                     Ads info
                     More
-                    © 2024 Sosmed
+                    © 2025 Telyu Sosmed
                 </p>
             </li>
         </ul>
@@ -1532,7 +1532,7 @@
             </div>
             <div class="row">
                 <div class="col-12 d-flex justify-content-center">
-                    <p id="copyright">Copyright 2023</p>
+                    <p id="copyright">Copyright 2025</p>
                 </div>
             </div>
         </div>

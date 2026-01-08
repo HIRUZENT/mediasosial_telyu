@@ -650,7 +650,7 @@
 <body style="background-color: black;">
     <div class="sidebar">
         <div class="detail_logo">
-            <a href="profile.php" style="display: flex;">
+            <a href="{{ route('myProfile') }}" style="display: flex;">
                 <i><img style="object-fit: cover;" src="{{ asset('images/profile/' . $user->image) }}"
                         alt="gambar postingan"></i>
                 <div class="container-fluid rowUsername">
@@ -726,7 +726,7 @@
                     Accessibility
                     Ads info
                     More
-                    © 2024 Sosmed
+                    © 2025 Telyu Sosmed
                 </p>
             </li>
         </ul>
@@ -795,7 +795,6 @@
                                             <div class="col-12">
                                                 <button class="btn" type="submit" name="posting"
                                                     id="post">Posting</button>
-
                                             </div>
                                         </div>
                                     </div>

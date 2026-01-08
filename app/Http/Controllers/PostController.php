@@ -101,31 +101,26 @@ class PostController extends Controller
 
     public function createPost(Request $request)
     {
-        try {
-            $request->validate([
-                'content' => 'required',
-                'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:5000',
-            ]);
+        $request->validate([
+            'content' => 'required',
+            'image' => 'required|mimes:jpeg,png,jpg,gif|max:51200',
+        ]);
 
-            $user = Auth::user();
+        $user = Auth::user();
 
-            $imageName = time() . '.' . $request->image->extension();
+        $image = $request->file('image');
+        $imageName = time() . '.' . $image->getClientOriginalExtension();
+        $image->move(public_path('images/post'), $imageName);
 
-            $request->image->move(public_path('images/post'), $imageName);
+        $newPost = Post::create([
+            'user_id' => $user->id,
+            'content' => $request->input('content'),
+            'image' => $imageName,
+        ]);
 
-            $newPost = Post::create([
-                'user_id' => $user->id,
-                'content' => $request->content,
-                'image' => $imageName,
-            ]);
-
-            return redirect()->route('home', [
-                'newPostId' => $newPost->id
-            ])->with('success', 'Post berhasil dibuat!');
-        } catch (\Exception $e) {
-
-            return back()->with('error', 'Terjadi kesalahan. Posting gagal dibuat.');
-        }
+        return redirect()
+            ->route('home')
+            ->with('success', 'Post berhasil dibuat!');
     }
 
 
